@@ -55,6 +55,21 @@ python3 gitdraft.py --temperature 0.1 --max-tokens 900 pr
 | `--reason` | 없음 | 변경 배경을 보충 |
 | `--requirements` | 없음 | 템플릿, 길이, 표현 관련 요구사항을 보충 |
 
+## 팀 컨벤션과 결과 파일 저장
+
+저장소 루트에 `.devflow.yml` 또는 `CONVENTION.md`를 둘 수 있습니다. `.devflow.yml`이 있으면 우선 읽고, 없을 때 `CONVENTION.md`를 사용합니다. 파일 내용은 그대로 프롬프트에 들어가며 최대 12,000자까지 반영됩니다. YAML 스키마를 파싱하지 않으므로 아래 템플릿처럼 팀 규칙을 명확히 적어 주세요. 별도 파일이 없으면 기존 기본 프롬프트로 동작합니다.
+
+이 저장소의 [.devflow.yml](.devflow.yml)은 Conventional Commits, PR 섹션, 리뷰 중점의 예시입니다. 각 프로젝트에서 복사해 팀 규칙에 맞게 수정할 수 있습니다.
+
+생성 결과를 파일에 저장하려면 하위 명령에 `--output`을 지정합니다.
+
+```bash
+python3 gitdraft.py commit --output .git/commit-message.txt
+python3 gitdraft.py pr --output pr-draft.md
+```
+
+저장 파일은 기존 파일이면 덮어씁니다. CLI는 계속 초안만 만들며 커밋, push, GitHub PR 등록은 하지 않습니다.
+
 ## 출력 예시
 
 커밋 메시지:
